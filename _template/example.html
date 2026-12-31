@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>【範例】日本・北阿爾卑斯四天</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<script>try{var d=document.documentElement,t=localStorage.getItem("travelsite.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var f=parseFloat(localStorage.getItem("travelsite.fontscale"));if(f>0)d.style.setProperty("--fs",f/15);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/theme.js"></script>
+<link rel="stylesheet" href="trip.css">
+<script defer src="trip.js"></script>
+</head>
+<body data-trip="sample-2027">
+
+<p class="sample-flag">⚠ 樣版預覽：以下為示範版面用的範例資料，未經查證，請勿當作實際行程</p>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="fsbar">
+      <span class="fslabel">字級</span>
+      <div class="fsgroup" id="fsGroup" role="group" aria-label="字級">
+        <button class="fsbtn" type="button" data-px="17" aria-pressed="true">17</button>
+        <button class="fsbtn" type="button" data-px="19" aria-pressed="false">19</button>
+        <button class="fsbtn" type="button" data-px="21" aria-pressed="false">21</button>
+        <button class="fsbtn" type="button" data-px="24" aria-pressed="false">24</button>
+      </div>
+    </div>
+    <div class="eyebrow">Japan · Northern Alps · 2027</div>
+    <h1>日本・北阿爾卑斯四天</h1>
+    <p class="sub"><span class="mono">2027/04/29</span>（四）– <span class="mono">05/02</span>（日）｜2 人｜名古屋進・富山出｜全程大眾運輸</p>
+
+  </header>
+</div>
+
+<nav>
+  <div class="themebar">
+    <div class="navin">
+      <a href="#info">航班住宿</a>
+      <a href="#overview">總覽</a>
+      <a href="#d1"><span class="md">4/29 四</span><span class="nsub">D1</span></a>
+      <a href="#d2"><span class="md">4/30 五</span><span class="nsub">D2</span></a>
+      <a href="#d3"><span class="md we">5/1 六</span><span class="nsub">D3</span></a>
+      <a href="#d4"><span class="md we">5/2 日</span><span class="nsub">D4</span></a>
+      <a href="#transit">交通</a>
+      <a href="#names">對照</a>
+      <a href="#backup">備案</a>
+      <a class="out" href="example-prep.html">行前準備 ↗</a>
+    </div>
+    <button id="themeBtn" class="themebtn" type="button" aria-label="切換明暗模式">◌</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== 航班＋住宿 ===== -->
+  <section id="info" class="info">
+  <div class="icards">
+    <!-- 航班卡：一列一段 -->
+    <div class="icard" id="flights">
+      <h3>航班</h3>
+      <div class="fl">
+        <span class="dir">去程</span>
+        <div class="line"><span class="date"><span class="mono">4/29</span>（四）</span><span class="no mono">CI150</span><span class="leg"><span class="dep">台北 <span class="mono">TPE 08:30</span></span> <span class="arr">→ 名古屋 <span class="mono">NGO 12:40</span></span></span></div>
+        <div class="sub2"><span class="dur">飛行 3h10</span><span>A330</span><span>2-4-2 雙人座</span><span>可用貴賓室</span></div>
+      </div>
+      <div class="fl">
+        <span class="dir">回程</span>
+        <div class="line"><span class="date"><span class="mono">5/2</span>（日）</span><span class="no mono">CI159</span><span class="leg"><span class="dep">富山 <span class="mono">TOY 14:20</span></span> <span class="arr">→ 台北 <span class="mono">TPE 16:40</span></span></span></div>
+        <div class="sub2"><span class="dur">飛行 3h20</span><span>A321neo</span><span>3-3</span></div>
+      </div>
+    </div>
+    <!-- 住宿卡：一列一間（入住日 → 退房日、三語、次要資訊） -->
+    <div class="icard" id="stay">
+      <h3>住宿<span class="note2">禁煙雙床房</span></h3>
+      <div class="st">
+        <div class="when"><span class="mono">4/29</span>（四）→ <span class="co"><span class="mono">5/1</span>（六）退房</span>・2 晚</div>
+        <div class="zh">松本站前飯店（範例）</div>
+        <span class="en">Sample Hotel Matsumoto Ekimae</span>
+        <span class="lc"><span data-copy>サンプルホテル松本駅前</span></span>
+        <div class="sub2"><span>NT$2,100／晚</span><span>松本站東口步行 3 分</span><span>15:00 入住／10:00 退房</span></div>
+      </div>
+      <div class="st">
+        <div class="when"><span class="mono">5/1</span>（六）→ <span class="co"><span class="mono">5/2</span>（日）退房</span>・1 晚</div>
+        <div class="zh">富山站前飯店（範例）</div>
+        <span class="en">Sample Hotel Toyama Station</span>
+        <span class="lc"><span data-copy>サンプルホテル富山駅前</span></span>
+        <div class="sub2"><span>NT$2,600／晚</span><span>富山站南口步行 2 分</span><span>15:00 入住／11:00 退房</span></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 行程總覽（重點概要，全頁最醒目） ===== -->
+  <section id="overview">
+    <div class="ovcard">
+      <div class="sechead"><h2>行程總覽</h2><span class="dateline">4 天 3 夜</span></div>
+      <div class="ov">
+        <a href="#d1">
+          <span class="date"><span class="md">4/29</span><span class="wd">週四</span><span class="dn">D1</span></span>
+          <span><span class="t">抵達・移動到松本</span>
+            <span class="m">中部機場 → 名古屋 → 特急しなの → 松本</span>
+            <span class="tags"><span class="badge fly">✈️ 12:40 抵達</span><span class="badge move">🚆 特急 2h05</span><span class="badge stay">🛏️ 松本</span></span></span>
+        </a>
+        <a href="#d2">
+          <span class="date"><span class="md">4/30</span><span class="wd">週五</span><span class="dn">D2</span></span>
+          <span><span class="t">上高地健行</span>
+            <span class="m">巴士進上高地 → 河童橋～明神池 → 原路折返</span>
+            <span class="tags"><span class="badge hike">🥾 來回 2h</span><span class="badge stay">🛏️ 松本</span></span></span>
+        </a>
+        <a href="#d3">
+          <span class="date"><span class="md we">5/1</span><span class="wd we">週六</span><span class="dn">D3</span></span>
+          <span><span class="t">轉往富山</span>
+            <span class="m">松本 → 長野 → 北陸新幹線 → 富山・環水公園</span>
+            <span class="tags"><span class="badge move">🚄 移動 2h15</span><span class="badge stay">🛏️ 富山</span></span></span>
+        </a>
+        <a href="#d4">
+          <span class="date"><span class="md we">5/2</span><span class="wd we">週日</span><span class="dn">D4</span></span>
+          <span><span class="t">回程</span>
+            <span class="m">富山站 → 機場巴士 → TOY</span>
+            <span class="tags"><span class="badge fly">✈️ 14:20 起飛</span></span></span>
+        </a>
+      </div>
+    </div>
+    <div class="note"><b>路線邏輯</b>：名古屋進、富山出（Open-Jaw），由南往北一路移動不走回頭路。健行排在平日 4/30，避開日本黃金週 5/3 起的人潮。</div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 1 ===== -->
+  <section id="d1">
+    <div class="dayhead">
+      <div class="top"><span class="md">4/29<span class="wd">週四</span></span><span class="dn">DAY 1</span></div>
+      <h2>抵達・移動到松本</h2>
+    </div>
+    <div class="daymeta">
+      <span class="chip">⛅ 9–19°C</span>
+      <span class="chip">🌅 日出 04:58</span>
+      <span class="chip">🌇 日落 18:32</span>
+    </div>
+    <div class="route">中部機場 Centrair → 名古屋 Nagoya → 松本 Matsumoto
+      <div class="route-local"><span data-copy>中部国際空港</span> → <span data-copy>名古屋駅</span> → <span data-copy>松本駅</span></div>
+    </div>
+    <div class="tl">
+      <div class="row key">
+        <div class="time">12:40</div>
+        <div class="what"><div class="h">✈️ 抵達中部機場 NGO</div><div class="d">入境後先到 JR 窗口兌換周遊券。</div></div>
+      </div>
+      <div class="row move">
+        <div class="time">13:47</div>
+        <div class="what">
+          <div class="h">名鐵 μSKY → 名古屋</div>
+          <div class="facts"><span class="lead">🚆 28 分</span><span>Suica 可刷</span></div>
+        </div>
+      </div>
+      <div class="row move key">
+        <div class="time">15:00</div>
+        <div class="what">
+          <div class="h">特急しなの 名古屋 → 松本</div>
+          <div class="facts"><span class="lead">🚆 特急しなの 17 號</span><span class="mono">15:00 → 17:05</span><span>2h05</span></div>
+          <div class="facts"><span>10 番線</span><span>5 車 7A・7B</span><span>周遊券內含</span></div>
+          <div class="warnline">🧳 行李架小，大行李放車廂最後排後方</div>
+        </div>
+      </div>
+      <div class="row stay">
+        <div class="time">17:20</div>
+        <div class="what">
+          <div class="h">🏨 松本站前飯店 check in</div>
+          <div class="d">松本站東口步行 3 分 <a class="jump" href="#stay">住宿資訊 →</a></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">18:30</div>
+        <div class="what">
+          <div class="h">🍽 晚餐：信州蕎麥麵</div>
+          <div class="names3"><span class="en">Soba noodles</span><span class="lc"><span data-copy>信州そば</span></span></div>
+          <div class="d">站前步行圈內多家，約 ¥1,200／人。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 2 ===== -->
+  <section id="d2">
+    <div class="dayhead">
+      <div class="top"><span class="md">4/30<span class="wd">週五</span></span><span class="dn">DAY 2</span></div>
+      <h2>上高地健行</h2>
+    </div>
+    <div class="daymeta">
+      <span class="chip">☀ 3–15°C（山區）</span>
+      <span class="chip">🌅 日出 04:57</span>
+      <span class="chip">🌇 日落 18:33</span>
+      <span class="chip warn">⚠ 末班巴士 17:00</span>
+    </div>
+    <div class="route">松本 → 新島島 Shin-Shimashima → 上高地 Kamikochi → 河童橋 → 明神池 → 原路折返
+      <div class="route-local"><span data-copy>松本駅</span> → <span data-copy>新島々駅</span> → <span data-copy>上高地バスターミナル</span> → <span data-copy>河童橋</span> → <span data-copy>明神池</span></div>
+    </div>
+    <div class="tl">
+      <div class="row">
+        <div class="time">07:00</div>
+        <div class="what"><div class="h">🍳 飯店早餐</div><div class="d">山上商店少，<b>水與午餐在松本站超商先買</b>。</div></div>
+      </div>
+      <div class="row ticket">
+        <div class="time">07:30</div>
+        <div class="what">
+          <div class="h">🎫 買上高地 電車＋巴士來回套票</div>
+          <div class="facts"><span class="lead"><span class="mono">¥4,950</span>／人</span><span>7 日內有效</span><span>松本站 アルピコ窗口</span></div>
+          <div class="names3"><span class="en">Kamikochi Round-trip Ticket</span><span class="lc"><span data-copy>上高地線・バス 往復セット券</span></span></div>
+        </div>
+      </div>
+      <div class="row move key">
+        <div class="time">07:40</div>
+        <div class="what">
+          <div class="h">松本站 → 上高地</div>
+          <div class="go">🚆 アルピコ交通 上高地線 → 新島々　30 分</div>
+          <div class="go">🚌 轉巴士 → 上高地バスターミナル　65 分</div>
+        </div>
+      </div>
+      <div class="row hike key">
+        <div class="time">09:30</div>
+        <div class="what">
+          <div class="h">🥾 河童橋 → 明神池 步道<span class="tag free">免費</span></div>
+          <div class="facts"><span class="lead">⏱ 來回 2h</span><span class="mono">7 km</span><span>爬升 50 m</span><span>平緩木棧道</span></div>
+          <div class="go">🚌 去：上高地バスターミナル 下車，步行 5 分到河童橋</div>
+          <div class="go">🚌 回：原路走回巴士站，<b>末班 17:00</b> 往新島々</div>
+          <div class="names3"><span class="en">Kappabashi – Myojin Pond Trail</span><span class="lc"><span data-copy>河童橋～明神池 散策路</span></span></div>
+          <div class="warnline">⚠ 4 月底殘雪多、路面濕滑；廁所在河童橋與明神館</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">11:30</div>
+        <div class="what">
+          <div class="h">🍽 明神館 午餐</div>
+          <div class="names3"><span class="en">Myojinkan</span><span class="lc"><span data-copy>明神館</span></span></div>
+          <div class="d">步道折返點，有食堂與廁所。</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">13:30</div>
+        <div class="what"><div class="h">📷 河童橋拍照、遊客中心</div><div class="d">穗高連峰正面視角，下午逆光，<b>想拍照建議早上先拍</b>。</div></div>
+      </div>
+      <div class="row move pin">
+        <div class="time">15:00</div>
+        <div class="what">
+          <div class="h">巴士下山</div>
+          <div class="facts"><span class="lead">🚌 上高地 → 新島々 65 分</span><span>套票回程</span></div>
+          <div class="warnline">回程排隊人多，<b>預留 30 分鐘</b>；末班 17:00</div>
+        </div>
+      </div>
+      <div class="row stay">
+        <div class="time">16:40</div>
+        <div class="what"><div class="h">🏨 回松本，飯店休息</div></div>
+      </div>
+    </div>
+    <div class="note">下雨或道路未開通時 <a class="jump" href="#bk-rain">看備案 →</a></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 3 ===== -->
+  <section id="d3">
+    <div class="dayhead">
+      <div class="top"><span class="md we">5/1<span class="wd we">週六</span></span><span class="dn">DAY 3</span></div>
+      <h2>轉往富山</h2>
+    </div>
+    <div class="daymeta">
+      <span class="chip">⛅ 10–21°C</span>
+      <span class="chip">🌅 日出 04:52</span>
+      <span class="chip">🌇 日落 18:40</span>
+    </div>
+    <div class="route">松本 → 長野 Nagano → 富山 Toyama → 富岩運河環水公園
+      <div class="route-local"><span data-copy>松本駅</span> → <span data-copy>長野駅</span> → <span data-copy>富山駅</span> → <span data-copy>富岩運河環水公園</span></div>
+    </div>
+    <div class="tl">
+      <div class="row stay">
+        <div class="time">09:30</div>
+        <div class="what"><div class="h">🧳 退房</div></div>
+      </div>
+      <div class="row move key">
+        <div class="time">10:08</div>
+        <div class="what">
+          <div class="h">松本 → 長野 → 富山</div>
+          <div class="facts"><span class="lead">🚄 2h15</span><span class="mono">10:08 → 12:23</span><span>周遊券內含</span></div>
+          <div class="go">🚆 特急しなの → 長野（轉乘 18 分）</div>
+          <div class="go">🚄 北陸新幹線 はくたか → 富山　7 車 12D・12E</div>
+          <div class="warnline">🧳 三邊合計 160cm 以上的行李需預約「特大行李」座位</div>
+        </div>
+      </div>
+      <div class="row stay">
+        <div class="time">12:40</div>
+        <div class="what"><div class="h">🏨 富山站前飯店 寄放行李</div><div class="d">15:00 起可入住。</div></div>
+      </div>
+      <div class="row">
+        <div class="time">13:00</div>
+        <div class="what">
+          <div class="h">🍽 白蝦丼</div>
+          <div class="names3"><span class="en">White shrimp rice bowl</span><span class="lc"><span data-copy>白えび丼</span></span></div>
+          <div class="d">富山站內 きときと市場，約 ¥2,000／人。</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="time">14:30</div>
+        <div class="what">
+          <div class="h">🌳 富岩運河環水公園<span class="tag free">免費</span></div>
+          <div class="names3"><span class="en">Fugan Canal Kansui Park</span><span class="lc"><span data-copy>富岩運河環水公園</span></span></div>
+          <div class="go">🚶 富山站北口步行 10 分</div>
+          <div class="d">天門橋展望台、運河旁的星巴克。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 4 ===== -->
+  <section id="d4">
+    <div class="dayhead">
+      <div class="top"><span class="md we">5/2<span class="wd we">週日</span></span><span class="dn">DAY 4</span></div>
+      <h2>回程</h2>
+    </div>
+    <div class="tl">
+      <div class="row stay">
+        <div class="time">10:00</div>
+        <div class="what"><div class="h">🧳 退房</div></div>
+      </div>
+      <div class="row move key pin">
+        <div class="time">11:50</div>
+        <div class="what">
+          <div class="h">富山站 → 富山機場</div>
+          <div class="facts"><span class="lead">🚌 機場巴士 25 分</span><span class="mono">¥420</span><span>南口 2 號乘車處</span></div>
+          <div class="warnline">約 1 小時 1 班，<b>錯過就趕不上報到</b></div>
+        </div>
+      </div>
+      <div class="row key">
+        <div class="time">14:20</div>
+        <div class="what"><div class="h">✈️ CI159 起飛 → 16:40 抵桃園</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 交通卡／App ===== -->
+  <section id="transit">
+    <div class="sechead"><h2>交通卡與 App</h2></div>
+    <div class="kit">
+      <div class="item">
+        <span class="kind">IC Card</span>
+        <h3>Suica（手機版）</h3>
+        <p>iPhone 錢包直接加卡，市區電車、巴士、超商都能刷。每人儲值 ¥3,000 起。</p>
+      </div>
+      <div class="item">
+        <span class="kind">Pass</span>
+        <h3>高山・北陸地區周遊券</h3>
+        <p>涵蓋 D1 特急しなの、D3 北陸新幹線。5 天 ¥19,800／人，<b>比單買便宜約 ¥4,000</b>。</p>
+      </div>
+      <div class="item">
+        <span class="kind">App</span>
+        <h3>Google Maps／乗換案内</h3>
+        <p>查轉乘與月台；乗換案内可設定「不搭新幹線」比較班次。</p>
+      </div>
+      <div class="item">
+        <span class="kind">App</span>
+        <h3>Smart EX／えきねっと</h3>
+        <p>線上預約新幹線指定席，取票用護照或 IC 卡。</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 名稱對照 ===== -->
+  <section id="names">
+    <div class="sechead"><h2>名稱對照表</h2><span class="dateline">中文 · English · 日本語</span></div>
+    <p class="lede">問路、貼進 Google Maps 都用這頁。<b>點一下日文就複製。</b></p>
+    <p class="scrollhint">↔ 表格可左右滑動</p>
+    <h3 class="subhead">🚉 車站</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>中文</th><th>English</th><th>日本語</th><th>用在哪</th></tr></thead>
+        <tbody>
+          <tr><td>中部機場</td><td class="en">Chubu Centrair Airport</td><td class="lc"><span data-copy>中部国際空港</span></td><td>4/29 入境</td></tr>
+          <tr><td>松本站</td><td class="en">Matsumoto Station</td><td class="lc"><span data-copy>松本駅</span></td><td>4/29–5/1 住宿</td></tr>
+          <tr><td>新島島站</td><td class="en">Shin-Shimashima Station</td><td class="lc"><span data-copy>新島々駅</span></td><td>4/30 轉巴士</td></tr>
+          <tr><td>富山站</td><td class="en">Toyama Station</td><td class="lc"><span data-copy>富山駅</span></td><td>5/1–5/2 住宿</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="subhead">📍 景點・店家</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>日期</th><th>中文</th><th>English</th><th>日本語</th></tr></thead>
+        <tbody>
+          <tr><td>4/30</td><td>河童橋</td><td class="en">Kappa Bridge</td><td class="lc"><span data-copy>河童橋</span></td></tr>
+          <tr><td>4/30</td><td>明神池</td><td class="en">Myojin Pond</td><td class="lc"><span data-copy>明神池</span></td></tr>
+          <tr><td>5/1</td><td>富岩運河環水公園</td><td class="en">Fugan Canal Kansui Park</td><td class="lc"><span data-copy>富岩運河環水公園</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 備案 ===== -->
+  <section id="backup">
+    <div class="sechead"><h2>備案</h2><span class="dateline">臨時狀況對策</span></div>
+    <p class="lede">遇到狀況時翻這裡，不用重新想。</p>
+    <div class="card" id="bk-rain">
+      <h3>🌧 4/30（五）下雨／上高地道路未開</h3>
+      <p>改走松本市區，全部步行或市區巴士可達。</p>
+      <h4>替代行程</h4>
+      <ul>
+        <li><b>松本城</b>：松本站步行 20 分，國寶天守閣</li>
+        <li><b>中町通・繩手通</b>：白壁倉庫老街，雨天也好逛</li>
+        <li>上高地套票未使用可退（手續費另計）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚄 5/1（六）新幹線停駛</h3>
+      <p>改搭高速巴士 松本 → 富山（約 3 小時），松本巴士總站出發，需當日現場購票。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="example-prep.html">行前準備 →</a>
+      <a href="../">← 所有行程</a>
+    </div>
+    樣版預覽頁，所有內容為範例資料。勾選紀錄只存在你自己的瀏覽器裡。
+  </footer>
+</div>
+
+<button id="topBtn" class="topbtn" type="button" aria-label="回到頂端" title="回到頂端">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>TOP
+</button>
+
+</body>
+</html>

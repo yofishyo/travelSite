@@ -1,0 +1,482 @@
+/* ===========================================================
+   travelSite 行程樣版 — 精簡時間軸
+   -----------------------------------------------------------
+   index.html（行程頁）與 prep.html（行前準備頁）共用。
+   明暗切換與字級由 ../assets/theme.css / theme.js 負責，
+   這支只定義配色與元件。所有字級寫成 calc(Npx * var(--fs))。
+
+   原則：日期＋星期是主角，D1/D2 只是小字；
+         週六、週日用 .we 標紅；行程總覽是全頁最醒目的區塊。
+   =========================================================== */
+
+:root{
+  --bg:#F2EFE9;
+  --surface:#FFFFFF;
+  --surface-2:#EBE7DF;
+  --ink:#14213D;
+  --body:#3A4560;
+  --muted:#66708A;
+  --faint:#9198AA;
+  --line:#DCD6CA;
+  --line-soft:#E9E4DA;
+
+  --accent:#D2283C;        /* 重點、週末 */
+  --accent-soft:#FBE9EB;
+  --on-accent:#FFFFFF;
+  --sky:#1F63B5;           /* 交通 */
+  --sky-soft:#E7F0FA;
+  --trail:#1E7A4C;         /* 步道 */
+  --trail-soft:#E5F3EB;
+  --stay:#A0620A;          /* 住宿 */
+  --stay-soft:#FBF1E0;
+  --warn:#B4520E;          /* 提醒、票券 */
+  --warn-soft:#FCEEE2;
+
+  --cjk:"PingFang TC","Hiragino Sans TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC",sans-serif;
+  --latin:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Roboto Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  /* 當地語言：依目的地調整（日文範例；韓國改 Apple SD Gothic Neo / Malgun Gothic） */
+  --local:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",var(--cjk);
+  --font:var(--latin),var(--cjk);
+
+  --maxw:720px;
+  --gutter:16px;
+  --rail:calc(52px * var(--fs));
+  --topbtn:44px;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E131D;
+    --surface:#171E2B;
+    --surface-2:#1F2836;
+    --ink:#EEF1F7;
+    --body:#CBD2DF;
+    --muted:#A3ACBE;
+    --faint:#7F899C;
+    --line:#333E50;
+    --line-soft:#273141;
+    --accent:#FF7A87;
+    --accent-soft:#3A1C22;
+    --on-accent:#1C0A0D;
+    --sky:#86B9F2;
+    --sky-soft:#152740;
+    --trail:#7DD3A4;
+    --trail-soft:#132D20;
+    --stay:#F2BE6B;
+    --stay-soft:#33260F;
+    --warn:#FFB27A;
+    --warn-soft:#36230F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E131D;
+  --surface:#171E2B;
+  --surface-2:#1F2836;
+  --ink:#EEF1F7;
+  --body:#CBD2DF;
+  --muted:#A3ACBE;
+  --faint:#7F899C;
+  --line:#333E50;
+  --line-soft:#273141;
+  --accent:#FF7A87;
+  --accent-soft:#3A1C22;
+  --on-accent:#1C0A0D;
+  --sky:#86B9F2;
+  --sky-soft:#152740;
+  --trail:#7DD3A4;
+  --trail-soft:#132D20;
+  --stay:#F2BE6B;
+  --stay-soft:#33260F;
+  --warn:#FFB27A;
+  --warn-soft:#36230F;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:calc(15px * var(--fs));
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+a{color:var(--sky)}
+b{font-weight:600}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.local{font-family:var(--local)}
+
+/* ---------- 範例標示（正式樣版會拿掉） ---------- */
+.sample-flag{
+  margin:0;padding:7px var(--gutter);text-align:center;
+  background:var(--warn-soft);color:var(--warn);
+  font-size:calc(12.5px * var(--fs));font-weight:600;
+}
+
+/* ---------- 星期標籤（週末 .we 紅色） ---------- */
+.wd{
+  display:inline-block;font-family:var(--font);font-weight:600;
+  font-size:.72em;line-height:1;padding:.28em .45em;border-radius:5px;
+  color:var(--body);background:var(--surface-2);vertical-align:.18em;margin-left:.35em;
+}
+.wd.we{color:var(--on-accent);background:var(--accent)}
+.dn{font-family:var(--mono);font-size:calc(13px * var(--fs));font-weight:600;letter-spacing:.06em;color:var(--sky)}
+
+/* ---------- masthead ---------- */
+.mast{padding-block:6px 22px}
+.eyebrow{
+  font-family:var(--mono);font-size:calc(11px * var(--fs));font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:16px;
+}
+h1{
+  margin:6px 0 0;
+  font-size:clamp(calc(28px * var(--fs)),8vw,calc(38px * var(--fs)));
+  font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;
+}
+.sub{margin:8px 0 0;color:var(--muted);font-size:calc(14px * var(--fs))}
+.sub .mono{color:var(--ink);font-weight:500}
+
+/* 版頭資訊卡：航班一張、住宿一張 */
+.icards{display:grid;gap:10px}
+.icard{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:4px 14px;scroll-margin-top:72px;
+}
+/* 卡片標題：與其他區塊標題（h2，例如「名稱對照表」）同規格 */
+.icard > h3{
+  margin:0;padding:12px 0 10px;border-bottom:1px solid var(--line-soft);
+  font-family:var(--font);font-size:calc(22px * var(--fs));font-weight:700;
+  letter-spacing:-.01em;line-height:1.3;color:var(--ink);
+}
+.icard > h3 .note2{font-family:var(--font);font-size:calc(14px * var(--fs));font-weight:400;letter-spacing:0;color:var(--muted);margin-left:8px}
+
+/* 航班列 */
+.fl{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;
+  padding:10px 0;border-top:1px solid var(--line-soft);
+}
+.icard > h3 + .fl{border-top:0}
+.fl .dir{
+  grid-row:span 2;align-self:start;margin-top:2px;
+  font-size:calc(11px * var(--fs));font-weight:700;color:var(--accent);
+  background:var(--accent-soft);padding:2px 7px;border-radius:5px;white-space:nowrap;
+}
+.fl .line{font-size:calc(14px * var(--fs));line-height:1.5}
+.fl .line .mono{font-weight:500}
+.fl .line .date{font-weight:600;white-space:nowrap;margin-right:8px}
+.fl .line .no{color:var(--accent);font-weight:600}
+.fl .line .leg{display:block}
+/* 出發段、抵達段各自不斷行；手機版抵達段換到下一行 */
+.fl .leg .dep,.fl .leg .arr{white-space:nowrap}
+@media (max-width:639px){.fl .leg .arr{display:block}}
+.fl .sub2{font-size:calc(12px * var(--fs));color:var(--muted)}
+.fl .sub2 > span{display:inline-block;white-space:nowrap}
+.fl .sub2 > span:not(:last-child)::after{content:"·";margin:0 .3em;color:var(--faint);font-weight:400}
+.fl .sub2 .dur{font-weight:700;color:var(--sky)}
+/* 暗色：飛行時間改用步道綠 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl .sub2 .dur{color:var(--trail)}}
+:root[data-theme="dark"] .fl .sub2 .dur{color:var(--trail)}
+
+/* 住宿列 */
+.st{padding:11px 0;border-top:1px solid var(--line-soft)}
+.icard > h3 + .st{border-top:0}
+.st .when{font-size:calc(13px * var(--fs));color:var(--stay);font-weight:600}
+.st .when .co{font-weight:700}
+.st .zh{font-size:calc(15px * var(--fs));font-weight:700;margin-top:2px}
+.st .en{display:block;font-family:var(--latin);font-size:calc(12.5px * var(--fs));color:var(--body)}
+.st .lc{display:block;font-family:var(--local);font-size:calc(12.5px * var(--fs));color:var(--muted)}
+.st .sub2{margin-top:4px;font-size:calc(12px * var(--fs));color:var(--muted)}
+.st .sub2 span + span::before{content:" · ";color:var(--faint)}
+
+/* ---------- sticky nav ---------- */
+nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:40;
+  background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav .themebar{max-width:var(--maxw);margin:0 auto;padding-right:var(--gutter)}
+.navin{display:flex;gap:4px;overflow-x:auto;padding:8px var(--gutter);scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+@media (max-width:639px){
+  .navin{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+}
+@media (min-width:640px){
+  .navin{flex-wrap:wrap;overflow:visible;gap:4px 2px}
+  nav a{padding:6px 9px}
+}
+/* 寬螢幕：nav 可比內文欄寬，讓所有連結排在同一行 */
+@media (min-width:900px){
+  nav .themebar{max-width:880px}
+}
+nav a{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.2;font-size:calc(12.5px * var(--fs));font-weight:600;
+  color:var(--muted);text-decoration:none;padding:6px 11px;border-radius:999px;
+  white-space:nowrap;border:1px solid transparent;
+}
+nav a .md{font-family:var(--mono);font-weight:500}
+nav a .md.we{color:var(--accent)}
+nav a .nsub{font-family:var(--mono);font-size:calc(11px * var(--fs));font-weight:600;letter-spacing:.04em;color:var(--sky)}
+nav a.on .nsub{color:inherit;opacity:.85}
+nav a:hover{color:var(--ink)}
+nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav a.on .md.we{color:inherit}
+nav a.out{border-color:var(--line);color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{padding-block:30px;scroll-margin-top:72px}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+.sechead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+h2{margin:0;font-size:calc(22px * var(--fs));font-weight:700;letter-spacing:-.01em}
+h3.subhead{margin:24px 0 0;font-size:calc(15px * var(--fs));font-weight:700}
+.dateline{font-family:var(--mono);font-size:calc(13px * var(--fs));color:var(--muted);font-variant-numeric:tabular-nums}
+.lede{margin:8px 0 0;color:var(--body);font-size:calc(14px * var(--fs))}
+
+/* ===========================================================
+   行程總覽（全頁最醒目）
+   =========================================================== */
+#overview{padding-block:22px 30px}
+.ovcard{
+  background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);
+  border-radius:14px;padding:14px 16px 6px;
+  box-shadow:0 6px 22px rgba(20,33,61,.07);
+}
+.ovcard .sechead{margin-bottom:6px}
+.ov a{
+  display:grid;grid-template-columns:calc(74px * var(--fs)) minmax(0,1fr);gap:12px;
+  padding:13px 0;border-top:1px solid var(--line-soft);
+  text-decoration:none;color:inherit;align-items:start;
+}
+.ov a:hover .t{color:var(--accent)}
+.ov .date{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.ov .md{font-family:var(--mono);font-weight:700;font-size:calc(21px * var(--fs));line-height:1.05;letter-spacing:-.02em}
+.ov .md.we{color:var(--accent)}
+.ov .date .wd{margin-left:0;vertical-align:0;font-size:calc(11px * var(--fs))}
+.ov .t{font-weight:700;font-size:calc(16.5px * var(--fs));line-height:1.35}
+.ov .m{display:block;color:var(--body);font-size:calc(13px * var(--fs));margin-top:3px}
+.ov .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{
+  display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  font-size:calc(11.5px * var(--fs));font-weight:600;line-height:1.3;
+  padding:2px 8px;border-radius:999px;
+}
+.badge.hike{color:var(--trail);background:var(--trail-soft)}
+.badge.move{color:var(--sky);background:var(--sky-soft)}
+.badge.stay{color:var(--stay);background:var(--stay-soft)}
+.badge.fly{color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 每日標頭：日期大字＋星期，Day n 小字 ---------- */
+.dayhead{margin-bottom:2px}
+.dayhead .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dayhead .md{font-family:var(--mono);font-weight:700;font-size:calc(26px * var(--fs));letter-spacing:-.02em;line-height:1.1}
+.dayhead .md.we{color:var(--accent)}
+.dayhead .wd{font-size:calc(13px * var(--fs));vertical-align:.25em}
+.dayhead .dn{font-size:calc(14px * var(--fs))}
+.dayhead h2{margin-top:4px;font-size:calc(19px * var(--fs))}
+
+/* 每日天氣／日出日落 */
+.daymeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:calc(11.5px * var(--fs));font-variant-numeric:tabular-nums;
+  color:var(--body);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;white-space:nowrap;
+}
+.chip.warn{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+
+/* 每日路線條 */
+.route{
+  margin:12px 0 0;padding:10px 12px;border-radius:8px;
+  background:var(--sky-soft);color:var(--ink);border-left:3px solid var(--sky);
+  font-size:calc(13px * var(--fs));line-height:1.7;word-break:break-word;
+}
+.route-local{margin-top:4px;font-family:var(--local);color:var(--body)}
+
+/* 提示框 */
+.note{
+  margin:12px 0 0;padding:11px 13px;border-radius:8px;background:var(--surface-2);
+  font-size:calc(13.5px * var(--fs));color:var(--body);
+}
+.note b{color:var(--ink)}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.warn b{color:var(--warn)}
+
+/* ===========================================================
+   精簡時間軸
+   左側 3px 色條區分類型：.hike 步道／.move 交通／.ticket 票券／.stay 住宿
+   =========================================================== */
+.tl{margin-top:14px}
+.row{
+  display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:10px;
+  padding:11px 0 11px 12px;border-top:1px solid var(--line-soft);align-items:start;
+  border-left:3px solid transparent;
+}
+.row:first-child{border-top:1px solid var(--line)}
+.row.hike{border-left-color:var(--trail)}
+.row.move{border-left-color:var(--sky)}
+.row.ticket{border-left-color:var(--warn)}
+.row.stay{border-left-color:var(--stay)}
+.row.pin{background:linear-gradient(90deg,var(--warn-soft),transparent 85%)}
+.time{
+  font-family:var(--mono);font-weight:500;font-size:calc(13px * var(--fs));
+  font-variant-numeric:tabular-nums;color:var(--muted);padding-top:1px;white-space:nowrap;
+}
+.row.key .time{color:var(--ink);font-weight:700}
+.what{min-width:0}
+.what .h{font-weight:600;font-size:calc(14.5px * var(--fs));line-height:1.45}
+.what .d{color:var(--body);font-size:calc(13.5px * var(--fs));margin-top:2px}
+.what .go{color:var(--sky);font-size:calc(13px * var(--fs));margin-top:3px}
+.what .warnline{color:var(--warn);font-size:calc(12.5px * var(--fs));margin-top:3px;font-weight:500}
+/* 一行重點：⏱ 來回 2h · 7 km · 平緩 */
+.facts{margin-top:3px;font-size:calc(13px * var(--fs));color:var(--ink)}
+.facts > span + span::before{content:" · ";color:var(--faint)}
+.facts .mono{font-weight:500}
+.row.hike .facts .lead{color:var(--trail);font-weight:700}
+.row.move .facts .lead{color:var(--sky);font-weight:700}
+/* 暗色：移動時間也用步道綠（與步行時間、飛行時間一致） */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .row.move .facts .lead{color:var(--trail)}}
+:root[data-theme="dark"] .row.move .facts .lead{color:var(--trail)}
+.row.ticket .facts .lead{color:var(--warn);font-weight:700}
+.tag{
+  display:inline-block;font-size:calc(11px * var(--fs));font-weight:600;
+  padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;
+  color:var(--muted);background:var(--surface-2);
+}
+.tag.free{color:var(--trail);background:var(--trail-soft)}
+.tag.warn{color:var(--warn);background:var(--warn-soft)}
+.jump{
+  display:inline-block;font-size:calc(12.5px * var(--fs));font-weight:600;
+  color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;
+}
+
+/* 三語名稱：中文在 .h，下面一行 English｜當地語言（可複製） */
+.names3{margin-top:2px;font-size:calc(12.5px * var(--fs));line-height:1.55;color:var(--muted)}
+.names3 .en{font-family:var(--latin);color:var(--body)}
+.names3 .lc{font-family:var(--local)}
+.names3 .en + .lc::before{content:"｜";color:var(--faint)}
+.names3 .addr{display:block;color:var(--faint)}
+
+/* ---------- 交通卡／App ---------- */
+.kit{display:grid;gap:10px;margin-top:14px}
+@media (min-width:560px){.kit{grid-template-columns:1fr 1fr}}
+.kit .item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kit .item h3{margin:0;font-size:calc(14.5px * var(--fs));font-weight:700}
+.kit .item .kind{
+  display:block;font-family:var(--mono);font-size:calc(10px * var(--fs));letter-spacing:.14em;
+  text-transform:uppercase;color:var(--sky);margin-bottom:3px;
+}
+.kit .item p{margin:5px 0 0;font-size:calc(13px * var(--fs));color:var(--body)}
+
+/* ---------- 表格 ---------- */
+.tscroll{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:calc(13px * var(--fs));min-width:min(100%,420px)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{
+  font-family:var(--mono);font-size:calc(10px * var(--fs));font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td.num,th.num{text-align:right;white-space:nowrap}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td.en{font-family:var(--latin);color:var(--muted)}
+td.lc{font-family:var(--local)}
+tr.total td{font-weight:700;border-top:1px solid var(--line);border-bottom:none}
+tr.total td.num{color:var(--accent)}
+.scrollhint{margin:8px 0 0;font-size:calc(12px * var(--fs));color:var(--faint)}
+#names table{min-width:calc(520px * var(--fs))}
+#names td{white-space:nowrap}
+#names td:last-child{white-space:normal;min-width:150px}
+
+/* ---------- 備案卡片 ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.card h3{margin:0 0 4px;font-size:calc(16px * var(--fs));font-weight:700}
+.card h4{margin:16px 0 4px;font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--accent)}
+.card p{margin:6px 0 0;font-size:calc(13.5px * var(--fs));color:var(--body)}
+.card ul,.card ol{margin:8px 0 0;padding-left:20px;font-size:calc(13.5px * var(--fs));color:var(--body)}
+.card li{margin:4px 0}
+.card b{color:var(--ink)}
+
+/* ---------- 勾選清單（prep 頁） ---------- */
+.checks{margin-top:12px;display:grid;gap:2px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:7px;cursor:pointer}
+.chk:hover{background:var(--surface-2)}
+.chk input{
+  flex:0 0 auto;width:calc(17px * var(--fs));height:calc(17px * var(--fs));margin:2px 0 0;
+  accent-color:var(--accent);cursor:pointer;
+}
+.chk span{font-size:calc(13.5px * var(--fs))}
+.chk input:checked + span{color:var(--faint);text-decoration:line-through}
+.gradehead{margin:22px 0 0;font-size:calc(14px * var(--fs));font-weight:700}
+.grade{
+  font-family:var(--mono);font-size:calc(10.5px * var(--fs));font-weight:500;letter-spacing:.06em;
+  padding:2px 7px;border-radius:4px;margin-right:7px;
+}
+.g1{background:var(--accent);color:var(--on-accent)}
+.g2{background:var(--warn-soft);color:var(--warn)}
+.g3{background:var(--surface-2);color:var(--muted)}
+.packgrid{display:grid;gap:0 18px}
+@media (min-width:560px){.packgrid{grid-template-columns:1fr 1fr}}
+.packgrid h3{margin:20px 0 0;font-size:calc(14px * var(--fs));font-weight:700}
+
+/* ---------- 點擊複製 ---------- */
+[data-copy]{cursor:pointer;border-bottom:1px dotted currentColor}
+[data-copy]:hover{opacity:.7}
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:90;
+  max-width:calc(100vw - 120px);   /* 左右各留出回頂按鈕的位置，不會疊在一起 */
+  transform:translateX(-50%) translateY(8px);pointer-events:none;opacity:0;
+  background:var(--ink);color:var(--bg);font-size:calc(13px * var(--fs));font-weight:600;
+  padding:8px 15px;border-radius:999px;text-align:center;
+  transition:opacity .18s,transform .18s;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===========================================================
+   回到頂端 #topBtn
+   - 寬螢幕（≥900px）：放在內文欄外側的留白，不會疊到內文
+   - 窄螢幕：只在往上捲／捲到頁尾時出現；頁面底部多留按鈕高度的空間
+   尺寸固定不吃 --fs，字放大時按鈕仍維持可按。
+   =========================================================== */
+.topbtn{
+  position:fixed;z-index:80;
+  right:calc(16px + env(safe-area-inset-right,0px));
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:var(--topbtn);height:var(--topbtn);padding:0;
+  display:grid;place-items:center;
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;line-height:1;
+  color:var(--bg);background:var(--ink);border:0;border-radius:50%;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .2s,transform .2s,visibility .2s;
+  -webkit-appearance:none;appearance:none;
+}
+.topbtn svg{width:18px;height:18px;margin-bottom:-6px}
+.topbtn.on{opacity:1;visibility:visible;transform:none}
+.topbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (min-width:900px){
+  .topbtn{right:calc((100vw - var(--maxw)) / 2 - var(--topbtn) - 24px)}
+}
+@media (max-width:899px){
+  body{padding-bottom:calc(var(--topbtn) + 24px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- footer ---------- */
+footer{padding-block:26px 40px;color:var(--faint);font-size:calc(12.5px * var(--fs));line-height:1.7}
+footer a{color:var(--sky)}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px}
+
+a:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto !important}
+  .toast,.topbtn{transition:none}
+}
+
+/* 桌機 nav 換成兩行時，錨點跳轉要多留高度（放檔尾才蓋得過上面的預設值） */
+@media (min-width:640px){
+  section,.icard{scroll-margin-top:112px}
+}

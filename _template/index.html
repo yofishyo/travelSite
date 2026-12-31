@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<!-- 〔填〕分頁標題＝行程名稱 -->
+<title>〔行程名稱〕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<!-- 防閃爍：必須留在所有 stylesheet 之前，不要改 -->
+<script>try{var d=document.documentElement,t=localStorage.getItem("travelsite.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var f=parseFloat(localStorage.getItem("travelsite.fontscale"));if(f>0)d.style.setProperty("--fs",f/15);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/theme.js"></script>
+<link rel="stylesheet" href="trip.css">
+<script defer src="trip.js"></script>
+</head>
+<!--
+  ================================================================
+  travelSite 行程頁樣版（範例見 example.html）
+  ----------------------------------------------------------------
+  使用方式：
+  1. 整個 _template 資料夾複製成新資料夾（英文小寫＋年份，如 kyoto-2027）
+  2. 把所有「〔…〕」換成實際內容；不需要的區塊整段刪掉
+  3. <body data-trip> 改成資料夾名稱（勾選紀錄的 localStorage key）
+  4. prep.html 一併填寫；README 有完整步驟
+
+  日期寫法規則（全站一致）：
+  - 日期＋星期是主角，D1／D2 是小字
+  - 週六、週日：日期與星期加 class="we"（紅色）
+    例：<span class="md we">5/1</span><span class="wd we">週六</span>
+  - nav 與每日標頭都要帶星期
+
+  時間軸每列 .row 的類型（左側色條）：
+  - row hike   步道（綠）　row move  交通（藍）
+  - row ticket 當日票券（橘）row stay 住宿（琥珀）
+  - 加 key：時間粗體（重要節點）；加 pin：淡橘底（要注意的時間點）
+  ================================================================
+-->
+<body data-trip="〔資料夾名稱，如 kyoto-2027〕">
+
+<div class="wrap">
+  <header class="mast">
+    <div class="fsbar">
+      <span class="fslabel">字級</span>
+      <div class="fsgroup" id="fsGroup" role="group" aria-label="字級">
+        <button class="fsbtn" type="button" data-px="17" aria-pressed="true">17</button>
+        <button class="fsbtn" type="button" data-px="19" aria-pressed="false">19</button>
+        <button class="fsbtn" type="button" data-px="21" aria-pressed="false">21</button>
+        <button class="fsbtn" type="button" data-px="24" aria-pressed="false">24</button>
+      </div>
+    </div>
+    <div class="eyebrow">〔Country · Region · YYYY〕</div>
+    <h1>〔行程名稱〕</h1>
+    <p class="sub"><span class="mono">〔YYYY/MM/DD〕</span>（〔星期〕）– <span class="mono">〔MM/DD〕</span>（〔星期〕）｜〔人數〕 人｜〔進出城市，如 名古屋進・富山出〕｜全程大眾運輸</p>
+  </header>
+</div>
+
+<nav>
+  <div class="themebar">
+    <div class="navin">
+      <a href="#info">航班住宿</a>
+      <a href="#overview">總覽</a>
+      <!-- 每天一個；週末的 .md 加 we -->
+      <a href="#d1"><span class="md">〔M/D 星期〕</span><span class="nsub">D1</span></a>
+      <a href="#d2"><span class="md">〔M/D 星期〕</span><span class="nsub">D2</span></a>
+      <a href="#transit">交通</a>
+      <a href="#names">對照</a>
+      <a href="#backup">備案</a>
+      <a class="out" href="prep.html">行前準備 ↗</a>
+    </div>
+    <button id="themeBtn" class="themebtn" type="button" aria-label="切換明暗模式">◌</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== 航班＋住宿 ===== -->
+  <section id="info" class="info">
+    <div class="icards">
+      <!-- 航班卡：一段一個 .fl -->
+      <div class="icard" id="flights">
+        <h3>航班</h3>
+        <div class="fl">
+          <span class="dir">去程</span>
+          <div class="line"><span class="date"><span class="mono">〔M/D〕</span>（〔星期〕）</span><span class="no mono">〔航班號〕</span><span class="leg"><span class="dep">〔出發城市〕 <span class="mono">〔機場代碼 HH:MM〕</span></span> <span class="arr">→ 〔抵達城市〕 <span class="mono">〔機場代碼 HH:MM〕</span></span></span></div>
+          <div class="sub2"><span class="dur">飛行 〔Nh MM，已扣時差〕</span><span>〔機型〕</span><span>〔座位配置〕</span><span>〔貴賓室〕</span></div>
+        </div>
+        <div class="fl">
+          <span class="dir">回程</span>
+          <div class="line"><span class="date"><span class="mono">〔M/D〕</span>（〔星期〕）</span><span class="no mono">〔航班號〕</span><span class="leg"><span class="dep">〔出發城市〕 <span class="mono">〔機場代碼 HH:MM〕</span></span> <span class="arr">→ 〔抵達城市〕 <span class="mono">〔機場代碼 HH:MM〕</span></span></span></div>
+          <div class="sub2"><span class="dur">飛行 〔Nh MM，已扣時差〕</span><span>〔機型〕</span><span>〔座位配置〕</span><span>〔貴賓室〕</span></div>
+        </div>
+      </div>
+      <!-- 住宿卡：一間一個 .st（入住日 → 退房日、中／英／當地語） -->
+      <div class="icard" id="stay">
+        <h3>住宿<span class="note2">禁煙雙床房</span></h3>
+        <div class="st">
+          <div class="when"><span class="mono">〔M/D〕</span>（〔星期〕）→ <span class="co"><span class="mono">〔M/D〕</span>（〔星期〕）退房</span>・〔N〕 晚</div>
+          <div class="zh">〔飯店中文名〕</div>
+          <span class="en">〔Hotel English Name〕</span>
+          <span class="lc"><span data-copy>〔當地語言名稱〕</span></span>
+          <div class="sub2"><span>NT$〔房價〕／晚</span><span>〔車站〕步行 〔N〕 分</span><span>〔HH:MM〕 入住／〔HH:MM〕 退房</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 行程總覽（重點概要，全頁最醒目） ===== -->
+  <section id="overview">
+    <div class="ovcard">
+      <div class="sechead"><h2>行程總覽</h2><span class="dateline">〔N〕 天 〔N〕 夜</span></div>
+      <div class="ov">
+        <!-- 每天一個 <a>；badge 類型：fly 航班／move 交通／hike 步道／stay 住宿 -->
+        <a href="#d1">
+          <span class="date"><span class="md">〔M/D〕</span><span class="wd">〔週X〕</span><span class="dn">D1</span></span>
+          <span><span class="t">〔當天主題〕</span>
+            <span class="m">〔一行動線：A → B → C〕</span>
+            <span class="tags"><span class="badge fly">✈️ 〔HH:MM〕 抵達</span><span class="badge stay">🛏️ 〔住宿城市〕</span></span></span>
+        </a>
+        <a href="#d2">
+          <span class="date"><span class="md">〔M/D〕</span><span class="wd">〔週X〕</span><span class="dn">D2</span></span>
+          <span><span class="t">〔當天主題〕</span>
+            <span class="m">〔一行動線：A → B → C〕</span>
+            <span class="tags"><span class="badge hike">🥾 來回 〔N〕h</span><span class="badge stay">🛏️ 〔住宿城市〕</span></span></span>
+        </a>
+      </div>
+    </div>
+    <div class="note"><b>路線邏輯</b>：〔進出點、為什麼這樣排、避開當地連假或公休〕</div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 1：每天複製一份 section，改 id="dN" ===== -->
+  <section id="d1">
+    <div class="dayhead">
+      <div class="top"><span class="md">〔M/D〕<span class="wd">〔週X〕</span></span><span class="dn">DAY 1</span></div>
+      <h2>〔當天主題〕</h2>
+    </div>
+    <div class="daymeta">
+      <span class="chip">⛅ 〔最低〕–〔最高〕°C</span>
+      <span class="chip">🌅 日出 〔HH:MM〕</span>
+      <span class="chip">🌇 日落 〔HH:MM〕</span>
+    </div>
+    <div class="route">〔中文 English〕 → 〔中文 English〕 → 〔中文 English〕
+      <div class="route-local"><span data-copy>〔當地語言〕</span> → <span data-copy>〔當地語言〕</span> → <span data-copy>〔當地語言〕</span></div>
+    </div>
+    <div class="tl">
+      <!-- 一般項目 -->
+      <div class="row key">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what"><div class="h">✈️ 〔抵達機場〕</div><div class="d">〔說明〕</div></div>
+      </div>
+      <!-- 交通／城市間移動 -->
+      <div class="row move key">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">〔起點〕 → 〔終點〕</div>
+          <div class="facts"><span class="lead">🚆 〔車種・車次〕</span><span class="mono">〔HH:MM → HH:MM〕</span><span>〔車程〕</span></div>
+          <div class="facts"><span>〔月台〕</span><span>〔車廂・座位〕</span><span>〔票種：周遊券內含／單買〕</span></div>
+          <div class="warnline">🧳 〔行李提醒〕</div>
+        </div>
+      </div>
+      <!-- 住宿 -->
+      <div class="row stay">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">🏨 〔飯店名〕 check in</div>
+          <div class="d">〔車站〕步行 〔N〕 分 <a class="jump" href="#stay">住宿資訊 →</a></div>
+        </div>
+      </div>
+      <!-- 餐廳／景點：中文在 .h，下面一行 English｜當地語言 -->
+      <div class="row">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">🍽 〔餐廳或景點中文名〕</div>
+          <div class="names3"><span class="en">〔English〕</span><span class="lc"><span data-copy>〔當地語言〕</span></span></div>
+          <div class="d">〔說明〕</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== DAY 2（健行日範例） ===== -->
+  <section id="d2">
+    <div class="dayhead">
+      <div class="top"><span class="md">〔M/D〕<span class="wd">〔週X〕</span></span><span class="dn">DAY 2</span></div>
+      <h2>〔當天主題〕</h2>
+    </div>
+    <div class="daymeta">
+      <span class="chip">☀ 〔最低〕–〔最高〕°C</span>
+      <span class="chip">🌅 日出 〔HH:MM〕</span>
+      <span class="chip">🌇 日落 〔HH:MM〕</span>
+      <span class="chip warn">⚠ 末班 〔HH:MM〕</span>
+    </div>
+    <div class="route">〔中文 English〕 → 〔中文 English〕
+      <div class="route-local"><span data-copy>〔當地語言〕</span> → <span data-copy>〔當地語言〕</span></div>
+    </div>
+    <div class="tl">
+      <!-- 當日票券：買票／取票寫在當天 -->
+      <div class="row ticket">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">🎫 〔票券名稱〕</div>
+          <div class="facts"><span class="lead"><span class="mono">〔金額〕</span>／人</span><span>〔效期〕</span><span>〔購買／取票地點〕</span></div>
+          <div class="names3"><span class="en">〔English〕</span><span class="lc"><span data-copy>〔當地語言〕</span></span></div>
+        </div>
+      </div>
+      <!-- 交通：去程 -->
+      <div class="row move key">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">〔起點〕 → 〔步道入口〕</div>
+          <div class="go">🚆 〔路線〕 → 〔轉乘站〕　〔N〕 分</div>
+          <div class="go">🚌 〔轉乘路線〕 → 〔下車站〕　〔N〕 分</div>
+        </div>
+      </div>
+      <!-- 步道：來回時間須在 1.5–3 小時內；去／回程交通各一行 -->
+      <div class="row hike key">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">🥾 〔步道中文名〕<span class="tag free">免費</span></div>
+          <div class="facts"><span class="lead">⏱ 來回 〔N〕h</span><span class="mono">〔N〕 km</span><span>爬升 〔N〕 m</span><span>〔難度／路面〕</span></div>
+          <div class="go">🚌 去：〔下車站〕下車，步行 〔N〕 分到起點</div>
+          <div class="go">🚌 回：〔回程站〕，<b>末班 〔HH:MM〕</b> 往〔方向〕</div>
+          <div class="names3"><span class="en">〔English Trail Name〕</span><span class="lc"><span data-copy>〔當地語言〕</span></span></div>
+          <div class="warnline">⚠ 〔路況、廁所、補給提醒〕</div>
+        </div>
+      </div>
+      <!-- 要注意的時間點：加 pin -->
+      <div class="row move pin">
+        <div class="time">〔HH:MM〕</div>
+        <div class="what">
+          <div class="h">〔回程交通〕</div>
+          <div class="facts"><span class="lead">🚌 〔起點〕 → 〔終點〕 〔N〕 分</span></div>
+          <div class="warnline">〔排隊／末班提醒〕</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">〔下雨或步道封閉時〕 <a class="jump" href="#bk-1">看備案 →</a></div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 交通卡／App（放在最後一天之後） ===== -->
+  <section id="transit">
+    <div class="sechead"><h2>交通卡與 App</h2></div>
+    <div class="kit">
+      <!-- kind：IC Card／Pass／App -->
+      <div class="item">
+        <span class="kind">IC Card</span>
+        <h3>〔交通卡名稱〕</h3>
+        <p>〔怎麼買、儲值多少、哪些地方能刷〕</p>
+      </div>
+      <div class="item">
+        <span class="kind">Pass</span>
+        <h3>〔周遊券／票卡名稱〕</h3>
+        <p>〔涵蓋哪幾天哪些路段、價格、比單買省多少〕</p>
+      </div>
+      <div class="item">
+        <span class="kind">App</span>
+        <h3>〔App 名稱〕</h3>
+        <p>〔用途〕</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 名稱對照 ===== -->
+  <section id="names">
+    <div class="sechead"><h2>名稱對照表</h2><span class="dateline">中文 · English · 〔當地語言〕</span></div>
+    <p class="lede">問路、貼進地圖 App 都用這頁。<b>點一下〔當地語言〕就複製。</b></p>
+    <p class="scrollhint">↔ 表格可左右滑動</p>
+    <h3 class="subhead">🚉 車站</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>中文</th><th>English</th><th>〔當地語言〕</th><th>用在哪</th></tr></thead>
+        <tbody>
+          <tr><td>〔中文〕</td><td class="en">〔English〕</td><td class="lc"><span data-copy>〔當地語言〕</span></td><td>〔M/D 用途〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="subhead">📍 景點・店家</h3>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>日期</th><th>中文</th><th>English</th><th>〔當地語言〕</th></tr></thead>
+        <tbody>
+          <tr><td>〔M/D〕</td><td>〔中文〕</td><td class="en">〔English〕</td><td class="lc"><span data-copy>〔當地語言〕</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 備案 ===== -->
+  <section id="backup">
+    <div class="sechead"><h2>備案</h2><span class="dateline">臨時狀況對策</span></div>
+    <p class="lede">遇到狀況時翻這裡，不用重新想。</p>
+    <!-- 一個狀況一張 card；id 給每日行程的「看備案 →」連結用 -->
+    <div class="card" id="bk-1">
+      <h3>🌧 〔M/D（星期）〕〔狀況，如 下雨／步道封閉〕</h3>
+      <p>〔替代方案概要〕</p>
+      <h4>替代行程</h4>
+      <ul>
+        <li><b>〔地點〕</b>：〔怎麼去〕</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="prep.html">行前準備 →</a>
+      <a href="../">← 所有行程</a>
+    </div>
+    資料查證日 〔YYYY/MM/DD〕，出發前請再確認營業時間與票價。勾選紀錄只存在你自己的瀏覽器裡。
+  </footer>
+</div>
+
+<button id="topBtn" class="topbtn" type="button" aria-label="回到頂端" title="回到頂端">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>TOP
+</button>
+
+</body>
+</html>

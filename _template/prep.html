@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>〔行程名稱〕｜行前準備</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap">
+<!-- 防閃爍：必須留在所有 stylesheet 之前，不要改 -->
+<script>try{var d=document.documentElement,t=localStorage.getItem("travelsite.theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);var f=parseFloat(localStorage.getItem("travelsite.fontscale"));if(f>0)d.style.setProperty("--fs",f/15);}catch(e){}</script>
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/theme.js"></script>
+<link rel="stylesheet" href="trip.css">
+<script defer src="trip.js"></script>
+</head>
+<!--
+  行前準備頁樣版（範例見 example-prep.html）
+  - data-trip 要和 index.html 相同
+  - 每個勾選框的 id 在整個行程內不能重複（pre-1、pack-1…），勾選紀錄靠 id 存
+-->
+<body data-trip="〔資料夾名稱，與 index.html 相同〕">
+
+<div class="wrap">
+  <header class="mast">
+    <div class="fsbar">
+      <span class="fslabel">字級</span>
+      <div class="fsgroup" id="fsGroup" role="group" aria-label="字級">
+        <button class="fsbtn" type="button" data-px="17" aria-pressed="true">17</button>
+        <button class="fsbtn" type="button" data-px="19" aria-pressed="false">19</button>
+        <button class="fsbtn" type="button" data-px="21" aria-pressed="false">21</button>
+        <button class="fsbtn" type="button" data-px="24" aria-pressed="false">24</button>
+      </div>
+    </div>
+    <div class="eyebrow">Pre-departure · 行前準備</div>
+    <h1>〔行程名稱〕</h1>
+    <p class="sub"><span class="mono">〔YYYY/MM/DD〕</span>（〔星期〕）– <span class="mono">〔MM/DD〕</span>（〔星期〕）｜〔人數〕 人｜<a href="index.html">← 回行程頁</a></p>
+  </header>
+</div>
+
+<nav>
+  <div class="themebar">
+    <div class="navin">
+      <a href="#check">待確認</a>
+      <a href="#budget">預算</a>
+      <a href="#pack">打包清單</a>
+      <a class="out" href="index.html">← 行程</a>
+    </div>
+    <button id="themeBtn" class="themebtn" type="button" aria-label="切換明暗模式">◌</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ===== 出發前待確認：三個等級 ===== -->
+  <section id="check">
+    <div class="sechead"><h2>出發前待確認</h2></div>
+
+    <h3 class="gradehead"><span class="grade g1">最重要</span>影響當天能不能成行</h3>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="pre-1"><span><b>〔項目〕</b> — 〔要確認什麼、去哪查〕</span></label>
+    </div>
+
+    <h3 class="gradehead"><span class="grade g2">次要</span>影響時間安排</h3>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="pre-2"><span><b>〔項目〕</b> — 〔要確認什麼、去哪查〕</span></label>
+    </div>
+
+    <h3 class="gradehead"><span class="grade g3">一般</span></h3>
+    <div class="checks">
+      <label class="chk"><input type="checkbox" id="pre-3"><span><b>〔項目〕</b> — 〔說明〕</span></label>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 預算（雙人合計） ===== -->
+  <section id="budget">
+    <div class="sechead"><h2>概略預算</h2><span class="dateline">雙人合計</span></div>
+    <p class="lede">匯率以 〔當地幣〕1 ＝ NT$〔匯率〕 估算，不含伴手禮。</p>
+    <div class="tscroll">
+      <table>
+        <thead><tr><th>項目</th><th>說明</th><th class="num">〔當地幣〕</th><th class="num">NT$</th></tr></thead>
+        <tbody>
+          <tr><td>機票</td><td>〔航班 ×2〕</td><td class="num">—</td><td class="num">〔金額〕</td></tr>
+          <tr><td>住宿</td><td>〔N〕 晚禁煙雙床房</td><td class="num">—</td><td class="num">〔金額〕</td></tr>
+          <tr><td>交通</td><td>〔票卡／周遊券 ×2〕</td><td class="num">〔金額〕</td><td class="num">〔金額〕</td></tr>
+          <tr><td>門票</td><td>〔項目 ×2〕</td><td class="num">〔金額〕</td><td class="num">〔金額〕</td></tr>
+          <tr><td>餐費</td><td>〔每人每天約多少〕</td><td class="num">〔金額〕</td><td class="num">〔金額〕</td></tr>
+          <tr class="total"><td>合計</td><td></td><td class="num">〔金額〕</td><td class="num">〔金額〕</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">每人約 <b>NT$〔金額〕</b>。〔免費景點〕<b>免費</b>。</div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ===== 打包／健行裝備清單 ===== -->
+  <section id="pack">
+    <div class="sechead"><h2>打包／健行裝備清單</h2></div>
+    <div class="packgrid">
+      <div>
+        <h3>🥾 健行裝備</h3>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="pack-1"><span>〔項目〕</span></label>
+        </div>
+      </div>
+      <div>
+        <h3>🎒 隨身物品</h3>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" id="pack-2"><span>護照</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="index.html">← 回行程頁</a>
+      <a href="../">所有行程</a>
+    </div>
+    勾選紀錄只存在你自己的瀏覽器裡，不會同步給其他人。
+  </footer>
+</div>
+
+<button id="topBtn" class="topbtn" type="button" aria-label="回到頂端" title="回到頂端">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>TOP
+</button>
+
+</body>
+</html>
